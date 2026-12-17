@@ -1,62 +1,82 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="hu">
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>dervarics.hu</title>
+    <style>
+        body { margin: 0; background: #ffdbac; color: #233844 }
+        svg, .grain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+        .grain { opacity: .095; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='1' d='M0 0h170v170H0z'/%3E%3C/svg%3E") }
+        h1 { position: fixed; top: 18%; width: 100%; text-align: center; margin: 0;
+            font: normal min(11vw, 8.5vh) Georgia, 'Times New Roman', serif; letter-spacing: .035em }
+        button { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px;
+            border-radius: 50%; border: 1px solid #fff6dc70; background: #10253240; color: #fff6dc;
+            cursor: pointer }
+        button:hover { background: #ffffff25 }
+        button::before { content: ''; display: block; margin: auto; width: 5px; height: 13px;
+            border-inline: 2px solid }
+        button.paused::before { width: 0; height: 0; border: 7px solid transparent;
+            border-left: 11px solid; border-right: 0; transform: translateX(2px) }
+        .paused ~ svg * { animation-play-state: paused }
+        #clouds { animation: drift 70s ease-in-out infinite alternate }
+        #smoke { animation: curl 6s ease-in-out infinite alternate; transform-origin: 36px -70px }
+        @keyframes drift { to { transform: translateX(6%) } }
+        @keyframes curl { to { transform: skewX(17deg); opacity: .45 } }
+    </style>
 </head>
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        background: black;
-    }
-
-    #container {
-        display: block;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        position: absolute;
-        bottom: 0px;
-    }
-
-    #title {
-        font-family: cursive;
-        font-style: italic;
-        font-size: 2em;
-        color: rgba(210, 210, 255);
-        text-shadow: 2px 2px darkblue;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        margin-right: -50%;
-        transform: translate(-50%, -50%);
-        display: inline-block;
-    }
-</style>
-
 <body>
-    <svg id="container" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <button hidden aria-label="Szünet" style="z-index: 1"></button>
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-            <linearGradient id="Gradient" x1="0" x2="0" y1="0" y2="1">
-                <animate attributeName="x1" values="0;0;1;1;0" keyTimes="0;.25;.5;.75;1" dur="8s"
-                    repeatCount="indefinite" />
-                <animate attributeName="y1" values="0;1;1;0;0" keyTimes="0;.25;.5;.75;1" dur="8s"
-                    repeatCount="indefinite" />
-                <animate attributeName="x2" values="1;1;0;0;1" keyTimes="0;.25;.5;.75;1" dur="8s"
-                    repeatCount="indefinite" />
-                <animate attributeName="y2" values="1;0;0;1;1" keyTimes="0;.25;.5;.75;1" dur="8s"
-                    repeatCount="indefinite" />
-                <stop offset="0%" stop-color="rgba(220, 40, 40, 0.7)" />
-                <stop offset="50%" stop-color="rgba(150, 0, 255, 0.8)" />
-                <stop offset="100%" stop-color="rgba(0, 0, 255, 0.8)" />
+            <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#e68e83"/>
+                <stop offset=".32" stop-color="#ffc197"/>
+                <stop offset=".57" stop-color="#ffe1a5"/>
+                <stop offset="1" stop-color="#fff2c6"/>
+            </linearGradient>
+            <radialGradient id="glow">
+                <stop stop-color="#fff6ba" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#ffda88" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mist" x2="0" y2="1">
+                <stop stop-color="#ffd2a1" stop-opacity="0"/>
+                <stop offset="1" stop-color="#ffd2a1" stop-opacity=".65"/>
             </linearGradient>
         </defs>
-        <rect x="0" y="0" width="100%" height="100%" fill="url(#Gradient)" />
+        <rect width="1600" height="1000" fill="url(#sky)"/>
+        <g transform="translate(1150 444)">
+            <g id="sun">
+                <circle r="390" fill="url(#glow)"/>
+                <circle r="91" fill="#fff9d8"/>
+            </g>
+        </g>
+        <g id="clouds" fill="#fff0cc" opacity=".54">
+            <path d="M-200 279 Q0 273 58 262 Q111 251 169 266 Q241 264 253 270 L480 280Z
+                M205 293 Q385 282 422 289 L537 293Z M-140 310 L133 306 227 310Z"/>
+            <path d="M1073 193 L1266 183 Q1291 173 1344 175 Q1405 153 1464 164 Q1549 145 1733 152 V193Z
+                M1326 207 L1470 202 1670 207Z M977 215 L1092 212 1193 215Z"/>
+            <path d="M1196 406 Q1328 397 1383 399 Q1460 382 1556 392 L1740 384 V408Z
+                M1064 421 L1289 416 1432 421Z M830 400 L952 397 1015 400Z"/>
+        </g>
+        <g id="hills"></g>
+        <g id="birds" fill="#253342"></g>
+        <g id="cottage">
+            <g id="house">
+                <path id="smoke" fill="#ffedcd" opacity=".75" d="M33-69 C39-96 -13-92 -6-118 S-88-145 -90-185 C-75-147 16-154 8-119 S49-94 38-69"/>
+                <path fill="#442e37" d="M30-74h12v33H30z"/>
+                <path fill="#ffce8d" d="M-57 0v-36l27-32 29 32V0"/>
+                <path fill="#b86748" d="M-2 0v-36h60V0"/>
+                <path fill="#593439" d="M-66-32l35-41H39l28 41H-6l-25-33-27 33Z"/>
+                <path fill="#392e37" d="M-66-32l35-41 31 41h-7l-24-33-27 33Z M-37 0v-26h13V0"/>
+                <path fill="#fff5aa" d="M-35-41h9v10h-9z M10-24h10v14H10z M36-24h10v14H36z"/>
+            </g>
+        </g>
+        <g id="near"></g>
     </svg>
-    <span id="title">"not planning, is the planning of a failure..."</span>
+    <div class="grain"></div>
+    <h1>dervarics.hu</h1>
+    <script src="landscape.js"></script>
+    <script src="flock.js"></script>
 </body>
-
 </html>
