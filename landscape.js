@@ -97,10 +97,10 @@ function landscape() {
     document.querySelector('#cottage').setAttribute('transform', `translate(1190 ${ground + 3 * scale})`);
     near += ridge('#1d3340', [[0,935],[535,865],[876,800],
         [1190 - halfLot,ground],[1190 + halfLot,ground],[1600,691]], .35);
-    near += grove('#132935', [[0,822,445],[83,799,335],[155,801,489],[246,810,287],[302,840,370],
+    near += grove('var(--foreground-edge)', [[0,822,445],[83,799,335],[155,801,489],[246,810,287],[302,840,370],
         [380,837,189],[442,852,231],[510,865,126],[554,863,151],[615,881,92]]
         .map(([x,y,h]) => [x,y,h * Math.sqrt(scale)]));
-    near += ridge('#132935', [[0,753],[253,786],[598,851],[1014,930],[1600,866]], 1, 10);
+    near += ridge('var(--foreground-edge)', [[0,753],[253,786],[598,851],[1014,930],[1600,866]], 1, 10);
     document.querySelector('#near').innerHTML = near;
 }
 landscape();
